@@ -9,7 +9,7 @@ const PEOPLE = [
   { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, hx: 78.5, hy: 30.0, hw: 12.0, hh: 26.0, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
   { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, hx: 86.5, hy: 36.0, hw: 13.0, hh: 30.0, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
-const CLIP_VERSION = "20261227-clips";
+const CLIP_VERSION = "20261227-v3";
 
 const STATUS_LABEL = { ok: "順利", stuck: "卡住", overdue: "逾期" };
 const config = window.CAMIA_CONFIG || { refreshMs: 60000 };
