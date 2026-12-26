@@ -1,13 +1,13 @@
 const PEOPLE = [
-  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0 },
-  { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5 },
-  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6 },
-  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0 },
-  { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5 },
-  { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3 },
-  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4 },
-  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5 },
-  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5 },
+  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0, bx: 15.6, by: 57.4, gx: 8.4, gy: 57.2, fallback: "核對帳目中", pulse: 2.7, delay: 0.15 },
+  { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5, bx: 26.4, by: 53.6, gx: 19.8, gy: 51.4, fallback: "整理法務重點", pulse: 3.4, delay: 0.85 },
+  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6, bx: 32.2, by: 55.0, gx: 29.2, gy: 45.6, fallback: "巡檢晨間雷達", pulse: 2.9, delay: 1.45 },
+  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0, bx: 35.4, by: 52.2, gx: 38.0, gy: 43.6, fallback: "回覆甜點客人", pulse: 3.8, delay: 0.35 },
+  { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5, bx: 40.6, by: 61.8, gx: 54.6, gy: 56.8, fallback: "審閱今日重點", pulse: 4.1, delay: 1.95 },
+  { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3, bx: 62.8, by: 54.2, gx: 60.4, gy: 45.8, fallback: "統籌團隊進度", pulse: 3.1, delay: 2.25 },
+  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4, bx: 75.4, by: 54.0, gx: 73.0, gy: 45.4, fallback: "剪輯短片中", pulse: 2.5, delay: 0.65 },
+  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
+  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
 
 const STATUS_LABEL = { ok: "順利", stuck: "卡住", overdue: "逾期" };
@@ -28,6 +28,10 @@ const badgeToggle = document.getElementById("badge-toggle");
 let tasks = [];
 let openId = null;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bubbleNodes = new Map();
+const activeBubbles = new Map();
+let bubbleTimer = 0;
+let lastBubbleId = "";
 
 function clampProgress(n) {
   const v = Number(n);
@@ -40,20 +44,145 @@ function normStatus(s) {
   return STATUS_LABEL[v] ? v : "ok";
 }
 
+function clipBubble(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= 14) return clean;
+  return clean.slice(0, 13) + "…";
+}
+
+function personTasks(id) {
+  return tasks.filter((t) => t.character === id);
+}
+
+function bubbleText(person) {
+  const list = personTasks(person.id);
+  const current = list.find((t) => t.progress < 100) || list[0];
+  if (current && current.text) return clipBubble(current.text);
+  return person.fallback;
+}
+
 function placeHotspots() {
   hotspots.replaceChildren();
+  bubbleNodes.clear();
   for (const person of PEOPLE) {
+    const glow = document.createElement("span");
+    glow.className = "desk-glow";
+    glow.dataset.id = person.id;
+    glow.style.left = person.gx + "%";
+    glow.style.top = person.gy + "%";
+    glow.style.setProperty("--glow-period", person.pulse + 1.8 + "s");
+    glow.style.setProperty("--glow-delay", person.delay + "s");
+    glow.setAttribute("aria-hidden", "true");
+    hotspots.append(glow);
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "name-pill";
     btn.dataset.id = person.id;
     btn.style.left = person.x + "%";
     btn.style.top = person.y + "%";
-    btn.textContent = person.name;
+    btn.style.setProperty("--pulse", person.pulse + "s");
+    btn.style.setProperty("--delay", person.delay + "s");
+    const dot = document.createElement("span");
+    dot.className = "status-dot";
+    dot.setAttribute("aria-hidden", "true");
+    btn.append(dot, document.createTextNode(person.name));
     btn.setAttribute("aria-label", person.name + "，" + person.role);
     btn.addEventListener("click", () => openPerson(person.id));
     hotspots.append(btn);
+
+    const bubble = document.createElement("button");
+    bubble.type = "button";
+    bubble.className = "status-bubble";
+    bubble.dataset.id = person.id;
+    bubble.style.left = person.bx + "%";
+    bubble.style.top = person.by + "%";
+    bubble.hidden = true;
+    bubble.addEventListener("click", () => openPerson(person.id));
+    hotspots.append(bubble);
+    bubbleNodes.set(person.id, bubble);
   }
+}
+
+function refreshBubbleCopy() {
+  for (const person of PEOPLE) {
+    const bubble = bubbleNodes.get(person.id);
+    if (!bubble) continue;
+    const text = bubbleText(person);
+    bubble.textContent = text;
+    bubble.setAttribute("aria-label", person.name + "，" + text);
+  }
+}
+
+function hideBubble(id, immediate) {
+  const bubble = bubbleNodes.get(id);
+  const state = activeBubbles.get(id);
+  if (state) {
+    clearTimeout(state.timer);
+    activeBubbles.delete(id);
+  }
+  if (!bubble) return;
+  bubble.classList.remove("is-visible");
+  if (immediate || reduceMotion) {
+    bubble.hidden = true;
+    return;
+  }
+  window.setTimeout(() => {
+    if (!activeBubbles.has(id)) bubble.hidden = true;
+  }, 420);
+}
+
+function hideAllBubbles(immediate) {
+  for (const id of [...activeBubbles.keys()]) hideBubble(id, immediate);
+  for (const bubble of bubbleNodes.values()) {
+    bubble.classList.remove("is-visible");
+    bubble.hidden = true;
+  }
+}
+
+function bubbleTooClose(person) {
+  for (const id of activeBubbles.keys()) {
+    const other = PEOPLE.find((p) => p.id === id);
+    if (!other) continue;
+    const dx = person.bx - other.bx;
+    const dy = person.by - other.by;
+    if (Math.hypot(dx, dy) < 14) return true;
+  }
+  return false;
+}
+
+function pickBubblePerson() {
+  const pool = PEOPLE.filter((p) => p.id !== lastBubbleId && !activeBubbles.has(p.id) && !bubbleTooClose(p));
+  const choices = pool.length ? pool : PEOPLE.filter((p) => !activeBubbles.has(p.id));
+  if (!choices.length) return null;
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function showBubble(person) {
+  if (!person || document.body.classList.contains("badges-hidden")) return;
+  if (activeBubbles.size >= 2 || activeBubbles.has(person.id)) return;
+  const bubble = bubbleNodes.get(person.id);
+  if (!bubble) return;
+  refreshBubbleCopy();
+  bubble.hidden = false;
+  bubble.classList.add("is-visible");
+  lastBubbleId = person.id;
+  const hold = reduceMotion ? 5200 : 4000 + Math.random() * 1000;
+  const timer = window.setTimeout(() => hideBubble(person.id, false), hold);
+  activeBubbles.set(person.id, { timer });
+}
+
+function scheduleBubbles() {
+  clearTimeout(bubbleTimer);
+  const rest = reduceMotion ? 2800 : 2000 + Math.random() * 2000;
+  const extra = activeBubbles.size === 0 ? 280 + Math.random() * 700 : 700 + Math.random() * 1400;
+  bubbleTimer = window.setTimeout(() => {
+    if (!document.body.classList.contains("badges-hidden") && activeBubbles.size < 2) {
+      const wantSecond = activeBubbles.size === 1 && Math.random() < 0.46;
+      if (activeBubbles.size === 0 || wantSecond) showBubble(pickBubblePerson());
+    }
+    scheduleBubbles();
+  }, rest + extra);
 }
 
 function openPerson(id) {
@@ -126,9 +255,11 @@ async function loadTasks() {
       progress: clampProgress(raw.progress),
       status: normStatus(raw.status),
     }));
+    refreshBubbleCopy();
     if (openId) openPerson(openId);
   } catch {
     tasks = [];
+    refreshBubbleCopy();
   }
 }
 
@@ -283,24 +414,35 @@ function resizeCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-// Center curtains stay above every head and fade out by y=33%.
-// Only the empty far edges may carry a lower ribbon.
+// Each window's left and right sheers keep independent prime-ratio periods.
+// All shimmer stays in the window band and fades out by y=33%, above every face.
 const CURTAINS = [
-  { x: 0.305, y: 0.00, w: 0.055, h: 0.33, fade: true },
-  { x: 0.455, y: 0.00, w: 0.055, h: 0.33, fade: true },
-  { x: 0.615, y: 0.00, w: 0.045, h: 0.33, fade: true },
-  { x: 0.755, y: 0.00, w: 0.040, h: 0.33, fade: true },
-  { x: 0.900, y: 0.00, w: 0.055, h: 0.33, fade: true },
-  { x: 0.000, y: 0.33, w: 0.028, h: 0.22, fade: false },
-  { x: 0.972, y: 0.33, w: 0.028, h: 0.18, fade: false },
+  { x: 0.312, y: 0.00, w: 0.050, h: 0.33, fade: true, period: 6.3, phase: 0.25, amp: 3.1 },
+  { x: 0.392, y: 0.00, w: 0.052, h: 0.33, fade: true, period: 8.7, phase: 1.85, amp: 2.7 },
+  { x: 0.456, y: 0.00, w: 0.048, h: 0.33, fade: true, period: 11.2, phase: 0.95, amp: 3.4 },
+  { x: 0.574, y: 0.00, w: 0.050, h: 0.33, fade: true, period: 7.4, phase: 2.45, amp: 2.9 },
+  { x: 0.698, y: 0.00, w: 0.048, h: 0.33, fade: true, period: 9.1, phase: 1.15, amp: 3.2 },
+  { x: 0.868, y: 0.00, w: 0.054, h: 0.33, fade: true, period: 5.9, phase: 3.05, amp: 2.6 },
+  { x: 0.000, y: 0.00, w: 0.028, h: 0.33, fade: true, period: 10.4, phase: 0.55, amp: 2.2 },
+  { x: 0.972, y: 0.00, w: 0.028, h: 0.33, fade: true, period: 12.1, phase: 2.15, amp: 2.0 },
 ];
 
-const motes = Array.from({ length: 28 }, (_, i) => ({
-  x: 0.34 + (i * 0.019) % 0.58,
-  y: 0.03 + (i * 0.037) % 0.24,
-  r: 0.6 + (i % 4) * 0.3,
-  s: 0.01 + (i % 5) * 0.003,
-  p: i * 0.7,
+const SUNBEAMS = [
+  { x: 0.355, period: 8.1, phase: 0.4, width: 0.055 },
+  { x: 0.530, period: 10.6, phase: 1.7, width: 0.062 },
+  { x: 0.790, period: 12.4, phase: 2.8, width: 0.058 },
+  { x: 0.455, period: 9.3, phase: 0.9, width: 0.040 },
+];
+
+const motes = Array.from({ length: 42 }, (_, i) => ({
+  x: 0.30 + ((i * 0.047) % 0.64),
+  y: 0.035 + ((i * 0.029) % 0.24),
+  r: 0.7 + (i % 5) * 0.38,
+  sx: 0.006 + (i % 7) * 0.0017,
+  sy: 0.004 + (i % 5) * 0.0013,
+  px: i * 0.73,
+  py: i * 1.17,
+  period: 7.1 + (i % 9) * 0.83,
 }));
 
 function curtainFade(yFrac, fade) {
@@ -316,25 +458,25 @@ function drawAtmosphere(now) {
   ctx.clearRect(0, 0, w, h);
   const t = reduceMotion ? 0 : now / 1000;
 
-  // Warm sunbeams stay in the upper windows and fade out before any head.
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, w, h * 0.33);
   ctx.clip();
-  for (let i = 0; i < 4; i++) {
-    const sway = reduceMotion ? 0 : Math.sin(t * 0.35 + i) * 0.012;
-    const alpha = 0.05 + (reduceMotion ? 0.02 : (Math.sin(t * 0.6 + i * 1.3) + 1) * 0.025);
-    const x0 = w * (0.50 + i * 0.11 + sway);
-    const grad = ctx.createLinearGradient(x0, 0, x0 - w * 0.08, h * 0.33);
+  for (const beam of SUNBEAMS) {
+    const sway = reduceMotion ? 0 : Math.sin((t * Math.PI * 2) / beam.period + beam.phase) * 0.014;
+    const pulse = reduceMotion ? 0.03 : (Math.sin((t * Math.PI * 2) / (beam.period * 0.73) + beam.phase) + 1) * 0.028;
+    const alpha = 0.055 + pulse;
+    const x0 = w * (beam.x + sway);
+    const grad = ctx.createLinearGradient(x0, 0, x0 - w * 0.07, h * 0.33);
     grad.addColorStop(0, "rgba(255, 214, 140, " + alpha + ")");
-    grad.addColorStop(0.72, "rgba(255, 214, 140, " + (alpha * 0.35) + ")");
+    grad.addColorStop(0.7, "rgba(255, 214, 140, " + (alpha * 0.38) + ")");
     grad.addColorStop(1, "rgba(255, 214, 140, 0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(x0, 0);
-    ctx.lineTo(x0 + w * 0.06, 0);
-    ctx.lineTo(x0 - w * 0.04, h * 0.33);
-    ctx.lineTo(x0 - w * 0.12, h * 0.33);
+    ctx.lineTo(x0 + w * beam.width, 0);
+    ctx.lineTo(x0 - w * 0.035, h * 0.33);
+    ctx.lineTo(x0 - w * 0.11, h * 0.33);
     ctx.closePath();
     ctx.fill();
   }
@@ -345,24 +487,28 @@ function drawAtmosphere(now) {
     const y = zone.y * h;
     const zw = zone.w * w;
     const zh = zone.h * h;
+    const omega = (Math.PI * 2) / zone.period;
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, zw, zh);
     ctx.clip();
-    for (let band = 0; band < 4; band++) {
+    const drift = reduceMotion ? 0 : Math.sin(t * omega + zone.phase) * zone.amp;
+    ctx.fillStyle = "rgba(255, 248, 236, 0.07)";
+    ctx.fillRect(x + drift * 0.35, y, zw, zh);
+    for (let band = 0; band < 5; band++) {
       for (let py = 0; py < zh; py += 4) {
         const y0 = y + py;
         const y1 = Math.min(y + zh, y0 + 4);
         const fade = curtainFade(y0 / h, zone.fade);
         if (fade <= 0) continue;
-        const wave0 = reduceMotion ? 0 : Math.sin(y0 * 0.045 + t * 1.15 + band * 0.8) * (2.4 + band * 0.3);
-        const wave1 = reduceMotion ? 0 : Math.sin(y1 * 0.045 + t * 1.15 + band * 0.8) * (2.4 + band * 0.3);
-        const px = x + zw * (0.2 + band * 0.18);
+        const wave0 = reduceMotion ? 0 : Math.sin(y0 * 0.042 + t * omega + zone.phase + band * 0.7) * (zone.amp + band * 0.28);
+        const wave1 = reduceMotion ? 0 : Math.sin(y1 * 0.042 + t * omega + zone.phase + band * 0.7) * (zone.amp + band * 0.28);
+        const px = x + zw * (0.16 + band * 0.16);
         ctx.beginPath();
         ctx.moveTo(px + wave0, y0);
         ctx.lineTo(px + wave1, y1);
-        ctx.strokeStyle = "rgba(255, 248, 236, " + ((0.14 + band * 0.025) * fade) + ")";
-        ctx.lineWidth = 5;
+        ctx.strokeStyle = "rgba(255, 248, 236, " + ((0.18 + band * 0.03) * fade) + ")";
+        ctx.lineWidth = 5.2;
         ctx.lineCap = "round";
         ctx.stroke();
       }
@@ -370,20 +516,31 @@ function drawAtmosphere(now) {
     ctx.restore();
   }
 
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h * 0.32);
+  ctx.clip();
   for (const mote of motes) {
-    const drift = reduceMotion ? 0 : (t * mote.s) % 0.22;
-    const mx = (mote.x + Math.sin(t * 0.4 + mote.p) * 0.008) * w;
-    const my = Math.min(0.28, mote.y + drift) * h;
+    const driftX = reduceMotion ? 0 : Math.sin((t * Math.PI * 2) / mote.period + mote.px) * 0.012;
+    const driftY = reduceMotion ? 0 : ((t * mote.sy) % 0.18);
+    const mx = (mote.x + driftX + Math.sin(t * mote.sx * 8 + mote.py) * 0.006) * w;
+    const my = Math.min(0.30, mote.y + driftY) * h;
+    const glow = ctx.createRadialGradient(mx, my, 0, mx, my, mote.r * 2.4);
+    glow.addColorStop(0, "rgba(255, 236, 196, 0.42)");
+    glow.addColorStop(0.45, "rgba(255, 220, 150, 0.18)");
+    glow.addColorStop(1, "rgba(255, 220, 150, 0)");
+    ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.fillStyle = "rgba(255, 220, 150, 0.32)";
-    ctx.arc(mx, my, mote.r, 0, Math.PI * 2);
+    ctx.arc(mx, my, mote.r * 2.4, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.restore();
 
   if (!reduceMotion) requestAnimationFrame(drawAtmosphere);
 }
 
 placeHotspots();
+refreshBubbleCopy();
 bindPanel("skills-panel", "skills-pill");
 bindPanel("browser-panel", "browser-pill");
 
@@ -391,6 +548,7 @@ badgeToggle.addEventListener("click", () => {
   const hidden = document.body.classList.toggle("badges-hidden");
   badgeToggle.textContent = hidden ? "顯示名牌" : "隱藏名牌";
   badgeToggle.setAttribute("aria-pressed", hidden ? "true" : "false");
+  if (hidden) hideAllBubbles(true);
 });
 document.getElementById("card-close").addEventListener("click", () => {
   card.hidden = true;
@@ -408,7 +566,12 @@ document.getElementById("office-photo").addEventListener("load", onResize);
 onResize();
 if (!reduceMotion) requestAnimationFrame(drawAtmosphere);
 
-loadTasks();
+loadTasks().then(() => {
+  window.setTimeout(() => {
+    showBubble(pickBubblePerson());
+    scheduleBubbles();
+  }, reduceMotion ? 400 : 900 + Math.random() * 800);
+});
 loadLiveBoards();
 setInterval(loadTasks, refreshMs);
 setInterval(loadLiveBoards, refreshMs);
@@ -417,4 +580,6 @@ window.CAMIA = {
   people: PEOPLE.map((p) => p.id),
   open: openPerson,
   badgesHidden: () => document.body.classList.contains("badges-hidden"),
+  visibleBubbles: () => [...activeBubbles.keys()],
+  showBubble: (id) => showBubble(PEOPLE.find((p) => p.id === id)),
 };
