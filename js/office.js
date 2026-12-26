@@ -1,13 +1,13 @@
 const PEOPLE = [
-  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.5, y: 74 },
-  { id: "fabao", name: "法寶", role: "法律整理", x: 20.5, y: 66 },
-  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 28.2, y: 64 },
-  { id: "douhua", name: "豆花", role: "甜點支援", x: 37.2, y: 53 },
-  { id: "camia", name: "總裁 Camia", role: "總裁", x: 49.2, y: 72 },
-  { id: "grok", name: "執行長", role: "團隊目標", x: 57.4, y: 56 },
-  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.2, y: 62 },
-  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 84.2, y: 66 },
-  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 91.5, y: 72 },
+  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0 },
+  { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5 },
+  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6 },
+  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0 },
+  { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5 },
+  { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3 },
+  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4 },
+  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5 },
+  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5 },
 ];
 
 const STATUS_LABEL = { ok: "順利", stuck: "卡住", overdue: "逾期" };

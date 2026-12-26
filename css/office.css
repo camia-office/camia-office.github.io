@@ -94,18 +94,20 @@ img { max-width: 100%; }
 
 .name-pill {
   position: absolute;
-  transform: translate(-50%, 0);
+  transform: translate(-50%, -50%);
   z-index: 3;
-  border: 1px solid rgba(198, 161, 90, 0.85);
-  background: rgba(255, 248, 239, 0.9);
-  color: var(--gold-deep);
-  border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 12px;
+  border: 1px solid #d7b56e;
+  border-bottom: 2px solid #c6a15a;
+  background: linear-gradient(#fffaf4, #f7efe3);
+  color: #8a6430;
+  border-radius: 7px;
+  padding: 2px 7px 3px;
+  min-height: 22px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(92, 58, 32, 0.14);
+  box-shadow: 0 2px 0 rgba(168, 126, 58, 0.55), 0 4px 8px rgba(92, 58, 32, 0.14);
 }
 .name-pill:hover, .name-pill:focus-visible {
   background: #fff;
@@ -249,7 +251,7 @@ body.badges-hidden .name-pill { display: none; }
     height: 100dvh;
     width: calc(100dvh * 1280 / 720);
   }
-  .name-pill { font-size: 11px; padding: 3px 8px; }
+  .name-pill { font-size: 11px; padding: 2px 7px 3px; min-height: 22px; }
   .live-boards { left: 8px; width: calc(100vw - 16px); }
   .brand-logo { width: 36px; height: 26px; }
 }
