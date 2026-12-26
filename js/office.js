@@ -24,6 +24,7 @@ const cardTitle = document.getElementById("card-title");
 const cardRole = document.getElementById("card-role");
 const cardList = document.getElementById("card-list");
 const badgeToggle = document.getElementById("badge-toggle");
+const ambientVideo = document.getElementById("officeAmbientVideo");
 
 let tasks = [];
 let openId = null;
@@ -414,19 +415,6 @@ function resizeCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-// Each window's left and right sheers keep independent prime-ratio periods.
-// All shimmer stays in the window band and fades out by y=33%, above every face.
-const CURTAINS = [
-  { x: 0.312, y: 0.00, w: 0.050, h: 0.33, fade: true, period: 6.3, phase: 0.25, amp: 3.1 },
-  { x: 0.392, y: 0.00, w: 0.052, h: 0.33, fade: true, period: 8.7, phase: 1.85, amp: 2.7 },
-  { x: 0.456, y: 0.00, w: 0.048, h: 0.33, fade: true, period: 11.2, phase: 0.95, amp: 3.4 },
-  { x: 0.574, y: 0.00, w: 0.050, h: 0.33, fade: true, period: 7.4, phase: 2.45, amp: 2.9 },
-  { x: 0.698, y: 0.00, w: 0.048, h: 0.33, fade: true, period: 9.1, phase: 1.15, amp: 3.2 },
-  { x: 0.868, y: 0.00, w: 0.054, h: 0.33, fade: true, period: 5.9, phase: 3.05, amp: 2.6 },
-  { x: 0.000, y: 0.00, w: 0.028, h: 0.33, fade: true, period: 10.4, phase: 0.55, amp: 2.2 },
-  { x: 0.972, y: 0.00, w: 0.028, h: 0.33, fade: true, period: 12.1, phase: 2.15, amp: 2.0 },
-];
-
 const SUNBEAMS = [
   { x: 0.355, period: 8.1, phase: 0.4, width: 0.055 },
   { x: 0.530, period: 10.6, phase: 1.7, width: 0.062 },
@@ -444,13 +432,6 @@ const motes = Array.from({ length: 42 }, (_, i) => ({
   py: i * 1.17,
   period: 7.1 + (i % 9) * 0.83,
 }));
-
-function curtainFade(yFrac, fade) {
-  if (!fade) return 1;
-  if (yFrac <= 0.30) return 1;
-  if (yFrac >= 0.33) return 0;
-  return 1 - (yFrac - 0.30) / 0.03;
-}
 
 function drawAtmosphere(now) {
   const w = stage.clientWidth;
@@ -481,40 +462,6 @@ function drawAtmosphere(now) {
     ctx.fill();
   }
   ctx.restore();
-
-  for (const zone of CURTAINS) {
-    const x = zone.x * w;
-    const y = zone.y * h;
-    const zw = zone.w * w;
-    const zh = zone.h * h;
-    const omega = (Math.PI * 2) / zone.period;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(x, y, zw, zh);
-    ctx.clip();
-    const drift = reduceMotion ? 0 : Math.sin(t * omega + zone.phase) * zone.amp;
-    ctx.fillStyle = "rgba(255, 248, 236, 0.07)";
-    ctx.fillRect(x + drift * 0.35, y, zw, zh);
-    for (let band = 0; band < 5; band++) {
-      for (let py = 0; py < zh; py += 4) {
-        const y0 = y + py;
-        const y1 = Math.min(y + zh, y0 + 4);
-        const fade = curtainFade(y0 / h, zone.fade);
-        if (fade <= 0) continue;
-        const wave0 = reduceMotion ? 0 : Math.sin(y0 * 0.042 + t * omega + zone.phase + band * 0.7) * (zone.amp + band * 0.28);
-        const wave1 = reduceMotion ? 0 : Math.sin(y1 * 0.042 + t * omega + zone.phase + band * 0.7) * (zone.amp + band * 0.28);
-        const px = x + zw * (0.16 + band * 0.16);
-        ctx.beginPath();
-        ctx.moveTo(px + wave0, y0);
-        ctx.lineTo(px + wave1, y1);
-        ctx.strokeStyle = "rgba(255, 248, 236, " + ((0.18 + band * 0.03) * fade) + ")";
-        ctx.lineWidth = 5.2;
-        ctx.lineCap = "round";
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
 
   ctx.save();
   ctx.beginPath();
@@ -554,6 +501,39 @@ document.getElementById("card-close").addEventListener("click", () => {
   card.hidden = true;
   openId = null;
 });
+
+function tryPlayAmbient() {
+  if (!ambientVideo || reduceMotion) return;
+  const playPromise = ambientVideo.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => {});
+  }
+}
+
+function holdStaticPoster() {
+  if (!ambientVideo) return;
+  ambientVideo.pause();
+  ambientVideo.removeAttribute("autoplay");
+  ambientVideo.hidden = true;
+}
+
+if (reduceMotion) {
+  holdStaticPoster();
+} else if (ambientVideo) {
+  ambientVideo.muted = true;
+  ambientVideo.playsInline = true;
+  ambientVideo.addEventListener("loadeddata", tryPlayAmbient);
+  tryPlayAmbient();
+  const unlockAmbient = () => {
+    tryPlayAmbient();
+    window.removeEventListener("touchstart", unlockAmbient);
+    window.removeEventListener("pointerdown", unlockAmbient);
+    window.removeEventListener("click", unlockAmbient);
+  };
+  window.addEventListener("touchstart", unlockAmbient, { passive: true });
+  window.addEventListener("pointerdown", unlockAmbient);
+  window.addEventListener("click", unlockAmbient);
+}
 
 function onResize() {
   resizeCanvas();
