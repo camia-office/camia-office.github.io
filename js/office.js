@@ -1,14 +1,15 @@
 const PEOPLE = [
-  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0, bx: 15.6, by: 57.4, gx: 8.4, gy: 57.2, fallback: "核對帳目中", pulse: 2.7, delay: 0.15 },
-  { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5, bx: 26.4, by: 53.6, gx: 19.8, gy: 51.4, fallback: "整理法務重點", pulse: 3.4, delay: 0.85 },
-  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6, bx: 32.2, by: 55.0, gx: 29.2, gy: 45.6, fallback: "巡檢晨間雷達", pulse: 2.9, delay: 1.45 },
-  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0, bx: 35.4, by: 52.2, gx: 38.0, gy: 43.6, fallback: "回覆甜點客人", pulse: 3.8, delay: 0.35 },
-  { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5, bx: 40.6, by: 61.8, gx: 54.6, gy: 56.8, fallback: "審閱今日重點", pulse: 4.1, delay: 1.95 },
-  { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3, bx: 62.8, by: 54.2, gx: 60.4, gy: 45.8, fallback: "統籌團隊進度", pulse: 3.1, delay: 2.25 },
-  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4, bx: 75.4, by: 54.0, gx: 73.0, gy: 45.4, fallback: "剪輯短片中", pulse: 2.5, delay: 0.65 },
-  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
-  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
+  { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0, bx: 15.6, by: 57.4, gx: 8.4, gy: 57.2, hx: 4.0, hy: 36.0, hw: 16.0, hh: 30.0, fallback: "核對帳目中", pulse: 2.7, delay: 0.15 },
+  { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5, bx: 26.4, by: 53.6, gx: 19.8, gy: 51.4, hx: 16.0, hy: 30.0, hw: 12.0, hh: 26.0, fallback: "整理法務重點", pulse: 3.4, delay: 0.85 },
+  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6, bx: 32.2, by: 55.0, gx: 29.2, gy: 45.6, hx: 25.0, hy: 27.0, hw: 11.5, hh: 24.0, fallback: "巡檢晨間雷達", pulse: 2.9, delay: 1.45 },
+  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0, bx: 35.4, by: 52.2, gx: 38.0, gy: 43.6, hx: 33.5, hy: 25.0, hw: 11.5, hh: 23.0, fallback: "回覆甜點客人", pulse: 3.8, delay: 0.35 },
+  { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5, bx: 40.6, by: 61.8, gx: 54.6, gy: 56.8, hx: 42.0, hy: 30.0, hw: 16.0, hh: 38.0, fallback: "審閱今日重點", pulse: 4.1, delay: 1.95 },
+  { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3, bx: 62.8, by: 54.2, gx: 60.4, gy: 45.8, hx: 53.5, hy: 25.0, hw: 12.0, hh: 26.0, fallback: "統籌團隊進度", pulse: 3.1, delay: 2.25 },
+  { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4, bx: 75.4, by: 54.0, gx: 73.0, gy: 45.4, hx: 66.0, hy: 27.0, hw: 12.0, hh: 24.0, fallback: "剪輯短片中", pulse: 2.5, delay: 0.65 },
+  { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, hx: 78.5, hy: 30.0, hw: 12.0, hh: 26.0, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
+  { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, hx: 86.5, hy: 36.0, hw: 13.0, hh: 30.0, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
+const CLIP_VERSION = "20261227-clips";
 
 const STATUS_LABEL = { ok: "順利", stuck: "卡住", overdue: "逾期" };
 const config = window.CAMIA_CONFIG || { refreshMs: 60000 };
@@ -25,6 +26,10 @@ const cardRole = document.getElementById("card-role");
 const cardList = document.getElementById("card-list");
 const badgeToggle = document.getElementById("badge-toggle");
 const ambientVideo = document.getElementById("officeAmbientVideo");
+const actionVideo = document.getElementById("officeActionVideo");
+const roster = document.getElementById("character-roster");
+const ambientPlay = document.getElementById("ambient-play");
+let clipToken = 0;
 
 let tasks = [];
 let openId = null;
@@ -62,8 +67,33 @@ function bubbleText(person) {
   return person.fallback;
 }
 
+function clipUrl(id) {
+  return "./assets/clips/clip_" + id + ".mp4?v=" + CLIP_VERSION;
+}
+
+function focusClip(id) {
+  if (window.innerWidth > 720) {
+    scroller.scrollLeft = 0;
+    return;
+  }
+  const focusX = {
+    tiesuan: 0.18, fabao: 0.24, tingyu: 0.30, douhua: 0.36, camia: 0.492,
+    grok: 0.58, jianjian: 0.66, wenwen: 0.72, shanshan: 0.84,
+  };
+  const walkX = focusX[id] || 0.492;
+  const target = stage.offsetWidth * walkX - scroller.clientWidth / 2;
+  scroller.scrollLeft = Math.max(0, Math.min(target, scroller.scrollWidth - scroller.clientWidth));
+}
+
+function activatePerson(id) {
+  playCharacterClip(id);
+  openPerson(id);
+  focusClip(id);
+}
+
 function placeHotspots() {
   hotspots.replaceChildren();
+  roster.replaceChildren();
   bubbleNodes.clear();
   for (const person of PEOPLE) {
     const glow = document.createElement("span");
@@ -75,6 +105,18 @@ function placeHotspots() {
     glow.style.setProperty("--glow-delay", person.delay + "s");
     glow.setAttribute("aria-hidden", "true");
     hotspots.append(glow);
+
+    const scene = document.createElement("button");
+    scene.type = "button";
+    scene.className = "scene-hotspot";
+    scene.dataset.id = person.id;
+    scene.style.left = person.hx + "%";
+    scene.style.top = person.hy + "%";
+    scene.style.width = person.hw + "%";
+    scene.style.height = person.hh + "%";
+    scene.setAttribute("aria-label", person.name + "，" + person.role);
+    scene.addEventListener("click", () => activatePerson(person.id));
+    hotspots.append(scene);
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -89,7 +131,7 @@ function placeHotspots() {
     dot.setAttribute("aria-hidden", "true");
     btn.append(dot, document.createTextNode(person.name));
     btn.setAttribute("aria-label", person.name + "，" + person.role);
-    btn.addEventListener("click", () => openPerson(person.id));
+    btn.addEventListener("click", () => activatePerson(person.id));
     hotspots.append(btn);
 
     const bubble = document.createElement("button");
@@ -99,9 +141,18 @@ function placeHotspots() {
     bubble.style.left = person.bx + "%";
     bubble.style.top = person.by + "%";
     bubble.hidden = true;
-    bubble.addEventListener("click", () => openPerson(person.id));
+    bubble.addEventListener("click", () => activatePerson(person.id));
     hotspots.append(bubble);
     bubbleNodes.set(person.id, bubble);
+
+    const rosterBtn = document.createElement("button");
+    rosterBtn.type = "button";
+    rosterBtn.className = "roster-pill";
+    rosterBtn.dataset.id = person.id;
+    rosterBtn.textContent = person.name;
+    rosterBtn.setAttribute("aria-label", person.name + "，" + person.role);
+    rosterBtn.addEventListener("click", () => activatePerson(person.id));
+    roster.append(rosterBtn);
   }
 }
 
@@ -191,6 +242,7 @@ function openPerson(id) {
   if (!person) return;
   openId = id;
   card.hidden = false;
+  card.classList.toggle("dock-left", ["grok", "jianjian", "wenwen", "shanshan"].includes(id));
   cardTitle.textContent = person.name;
   cardRole.textContent = person.role;
   cardList.replaceChildren();
@@ -500,29 +552,103 @@ badgeToggle.addEventListener("click", () => {
 document.getElementById("card-close").addEventListener("click", () => {
   card.hidden = true;
   openId = null;
+  returnToAmbient();
 });
+
+function prepareVideo(video) {
+  if (!video) return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+}
+
+function showAmbientPlayFallback(show) {
+  if (!ambientPlay) return;
+  ambientPlay.hidden = !show;
+}
 
 function tryPlayAmbient() {
   if (!ambientVideo || reduceMotion) return;
+  prepareVideo(ambientVideo);
   const playPromise = ambientVideo.play();
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise.then(() => showAmbientPlayFallback(false)).catch(() => showAmbientPlayFallback(true));
+  }
+}
+
+function holdStaticPoster() {
+  if (ambientVideo) {
+    ambientVideo.pause();
+    ambientVideo.removeAttribute("autoplay");
+    ambientVideo.hidden = true;
+  }
+  if (actionVideo) {
+    actionVideo.pause();
+    actionVideo.hidden = true;
+  }
+}
+
+function revealActionClip(token) {
+  if (token !== clipToken || !actionVideo) return;
+  actionVideo.classList.add("is-visible");
+  document.body.classList.add("clip-playing");
+}
+
+function playCharacterClip(id) {
+  if (reduceMotion || !actionVideo || !id) return;
+  const token = ++clipToken;
+  prepareVideo(actionVideo);
+  actionVideo.classList.remove("is-visible");
+  actionVideo.src = clipUrl(id);
+  try { actionVideo.currentTime = 0; } catch {}
+  const playPromise = actionVideo.play();
+  const reveal = () => revealActionClip(token);
+  actionVideo.addEventListener("playing", reveal, { once: true });
+  actionVideo.addEventListener("loadeddata", () => {
+    if (actionVideo.readyState >= 2) reveal();
+  }, { once: true });
   if (playPromise && typeof playPromise.catch === "function") {
     playPromise.catch(() => {});
   }
 }
 
-function holdStaticPoster() {
-  if (!ambientVideo) return;
-  ambientVideo.pause();
-  ambientVideo.removeAttribute("autoplay");
-  ambientVideo.hidden = true;
+function returnToAmbient() {
+  clipToken += 1;
+  document.body.classList.remove("clip-playing");
+  if (actionVideo) {
+    actionVideo.classList.remove("is-visible");
+    actionVideo.pause();
+  }
+  tryPlayAmbient();
+  centerOnCamia();
+}
+
+function preloadClips() {
+  for (const person of PEOPLE) {
+    const warm = document.createElement("video");
+    warm.preload = "auto";
+    warm.muted = true;
+    warm.src = clipUrl(person.id);
+  }
+}
+
+if (actionVideo) {
+  prepareVideo(actionVideo);
+  actionVideo.addEventListener("ended", () => returnToAmbient());
+}
+
+if (ambientPlay) {
+  ambientPlay.addEventListener("click", () => tryPlayAmbient());
 }
 
 if (reduceMotion) {
   holdStaticPoster();
 } else if (ambientVideo) {
-  ambientVideo.muted = true;
-  ambientVideo.playsInline = true;
+  prepareVideo(ambientVideo);
   ambientVideo.addEventListener("loadeddata", tryPlayAmbient);
+  ambientVideo.addEventListener("playing", () => showAmbientPlayFallback(false));
   tryPlayAmbient();
   const unlockAmbient = () => {
     tryPlayAmbient();
@@ -533,6 +659,7 @@ if (reduceMotion) {
   window.addEventListener("touchstart", unlockAmbient, { passive: true });
   window.addEventListener("pointerdown", unlockAmbient);
   window.addEventListener("click", unlockAmbient);
+  window.setTimeout(preloadClips, 600);
 }
 
 function onResize() {
@@ -558,8 +685,9 @@ setInterval(loadLiveBoards, refreshMs);
 
 window.CAMIA = {
   people: PEOPLE.map((p) => p.id),
-  open: openPerson,
+  open: activatePerson,
   badgesHidden: () => document.body.classList.contains("badges-hidden"),
   visibleBubbles: () => [...activeBubbles.keys()],
   showBubble: (id) => showBubble(PEOPLE.find((p) => p.id === id)),
+  clipPlaying: () => document.body.classList.contains("clip-playing"),
 };
