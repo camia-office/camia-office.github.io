@@ -2,9 +2,9 @@ const PEOPLE = [
   { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.5, y: 74 },
   { id: "fabao", name: "法寶", role: "法律整理", x: 20.5, y: 66 },
   { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 28.2, y: 64 },
-  { id: "grok", name: "執行長", role: "團隊目標", x: 37.2, y: 53 },
+  { id: "douhua", name: "豆花", role: "甜點支援", x: 37.2, y: 53 },
   { id: "camia", name: "總裁 Camia", role: "總裁", x: 49.2, y: 72 },
-  { id: "douhua", name: "豆花", role: "甜點支援", x: 57.4, y: 56 },
+  { id: "grok", name: "執行長", role: "團隊目標", x: 57.4, y: 56 },
   { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.2, y: 62 },
   { id: "wenwen", name: "文文", role: "社群文案與排程", x: 84.2, y: 66 },
   { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 91.5, y: 72 },
@@ -283,22 +283,32 @@ function resizeCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-// Curtain zones stay on the sheer fabric beside the windows, above or beside faces.
+// Center curtains stay above every head and fade out by y=33%.
+// Only the empty far edges may carry a lower ribbon.
 const CURTAINS = [
-  { x: 0.305, y: 0.02, w: 0.055, h: 0.40 },
-  { x: 0.455, y: 0.00, w: 0.055, h: 0.46 },
-  { x: 0.615, y: 0.00, w: 0.045, h: 0.42 },
-  { x: 0.755, y: 0.00, w: 0.040, h: 0.40 },
-  { x: 0.900, y: 0.00, w: 0.070, h: 0.36 },
+  { x: 0.305, y: 0.00, w: 0.055, h: 0.33, fade: true },
+  { x: 0.455, y: 0.00, w: 0.055, h: 0.33, fade: true },
+  { x: 0.615, y: 0.00, w: 0.045, h: 0.33, fade: true },
+  { x: 0.755, y: 0.00, w: 0.040, h: 0.33, fade: true },
+  { x: 0.900, y: 0.00, w: 0.055, h: 0.33, fade: true },
+  { x: 0.000, y: 0.33, w: 0.028, h: 0.22, fade: false },
+  { x: 0.972, y: 0.33, w: 0.028, h: 0.18, fade: false },
 ];
 
-const motes = Array.from({ length: 36 }, (_, i) => ({
-  x: 0.32 + (i * 0.017) % 0.62,
-  y: 0.08 + (i * 0.053) % 0.55,
-  r: 0.6 + (i % 4) * 0.35,
-  s: 0.012 + (i % 5) * 0.004,
+const motes = Array.from({ length: 28 }, (_, i) => ({
+  x: 0.34 + (i * 0.019) % 0.58,
+  y: 0.03 + (i * 0.037) % 0.24,
+  r: 0.6 + (i % 4) * 0.3,
+  s: 0.01 + (i % 5) * 0.003,
   p: i * 0.7,
 }));
+
+function curtainFade(yFrac, fade) {
+  if (!fade) return 1;
+  if (yFrac <= 0.30) return 1;
+  if (yFrac >= 0.33) return 0;
+  return 1 - (yFrac - 0.30) / 0.03;
+}
 
 function drawAtmosphere(now) {
   const w = stage.clientWidth;
@@ -306,23 +316,29 @@ function drawAtmosphere(now) {
   ctx.clearRect(0, 0, w, h);
   const t = reduceMotion ? 0 : now / 1000;
 
-  // Warm sunbeams breathing in from the right windows.
+  // Warm sunbeams stay in the upper windows and fade out before any head.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h * 0.33);
+  ctx.clip();
   for (let i = 0; i < 4; i++) {
     const sway = reduceMotion ? 0 : Math.sin(t * 0.35 + i) * 0.012;
     const alpha = 0.05 + (reduceMotion ? 0.02 : (Math.sin(t * 0.6 + i * 1.3) + 1) * 0.025);
     const x0 = w * (0.50 + i * 0.11 + sway);
-    const grad = ctx.createLinearGradient(x0, 0, x0 - w * 0.18, h * 0.72);
+    const grad = ctx.createLinearGradient(x0, 0, x0 - w * 0.08, h * 0.33);
     grad.addColorStop(0, "rgba(255, 214, 140, " + alpha + ")");
+    grad.addColorStop(0.72, "rgba(255, 214, 140, " + (alpha * 0.35) + ")");
     grad.addColorStop(1, "rgba(255, 214, 140, 0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(x0, 0);
-    ctx.lineTo(x0 + w * 0.07, 0);
-    ctx.lineTo(x0 - w * 0.10, h * 0.78);
-    ctx.lineTo(x0 - w * 0.20, h * 0.78);
+    ctx.lineTo(x0 + w * 0.06, 0);
+    ctx.lineTo(x0 - w * 0.04, h * 0.33);
+    ctx.lineTo(x0 - w * 0.12, h * 0.33);
     ctx.closePath();
     ctx.fill();
   }
+  ctx.restore();
 
   for (const zone of CURTAINS) {
     const x = zone.x * w;
@@ -333,28 +349,33 @@ function drawAtmosphere(now) {
     ctx.beginPath();
     ctx.rect(x, y, zw, zh);
     ctx.clip();
-    for (let band = 0; band < 5; band++) {
-      ctx.beginPath();
-      for (let py = 0; py <= zh; py += 4) {
-        const wave = reduceMotion ? 0 : Math.sin(py * 0.045 + t * 1.15 + band * 0.8) * (3.2 + band * 0.4);
-        const px = x + zw * (0.18 + band * 0.16) + wave;
-        if (py === 0) ctx.moveTo(px, y + py);
-        else ctx.lineTo(px, y + py);
+    for (let band = 0; band < 4; band++) {
+      for (let py = 0; py < zh; py += 4) {
+        const y0 = y + py;
+        const y1 = Math.min(y + zh, y0 + 4);
+        const fade = curtainFade(y0 / h, zone.fade);
+        if (fade <= 0) continue;
+        const wave0 = reduceMotion ? 0 : Math.sin(y0 * 0.045 + t * 1.15 + band * 0.8) * (2.4 + band * 0.3);
+        const wave1 = reduceMotion ? 0 : Math.sin(y1 * 0.045 + t * 1.15 + band * 0.8) * (2.4 + band * 0.3);
+        const px = x + zw * (0.2 + band * 0.18);
+        ctx.beginPath();
+        ctx.moveTo(px + wave0, y0);
+        ctx.lineTo(px + wave1, y1);
+        ctx.strokeStyle = "rgba(255, 248, 236, " + ((0.14 + band * 0.025) * fade) + ")";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.stroke();
       }
-      ctx.strokeStyle = "rgba(255, 248, 236, " + (0.16 + band * 0.03) + ")";
-      ctx.lineWidth = 7;
-      ctx.lineCap = "round";
-      ctx.stroke();
     }
     ctx.restore();
   }
 
   for (const mote of motes) {
-    const drift = reduceMotion ? 0 : (t * mote.s) % 1;
-    const mx = ((mote.x + Math.sin(t * 0.4 + mote.p) * 0.01) % 1) * w;
-    const my = ((mote.y + drift) % 0.7) * h;
+    const drift = reduceMotion ? 0 : (t * mote.s) % 0.22;
+    const mx = (mote.x + Math.sin(t * 0.4 + mote.p) * 0.008) * w;
+    const my = Math.min(0.28, mote.y + drift) * h;
     ctx.beginPath();
-    ctx.fillStyle = "rgba(255, 220, 150, 0.35)";
+    ctx.fillStyle = "rgba(255, 220, 150, 0.32)";
     ctx.arc(mx, my, mote.r, 0, Math.PI * 2);
     ctx.fill();
   }
