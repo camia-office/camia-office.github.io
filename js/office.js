@@ -9,8 +9,8 @@ const PEOPLE = [
   { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, hx: 81.5, hy: 34.0, hw: 8.5, hh: 26.0, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
   { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, hx: 90.4, hy: 38.0, hw: 9.2, hh: 36.0, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
-const CLIP_VERSION = "20261227-v8";
-const CAMIA_CLIP_VERSION = "20261227-v8";
+const CLIP_VERSION = "20261227-v8b";
+const CAMIA_CLIP_VERSION = "20261227-v8b";
 const BGM_TARGET = 0.55;
 const DOOR_MS = 1100;
 
@@ -617,6 +617,7 @@ function playCharacterClip(id) {
   prepareVideo(actionVideo);
   actionVideo.classList.remove("is-visible");
   actionVideo.src = clipUrl(id);
+  actionVideo.load();
   try { actionVideo.currentTime = 0; } catch {}
   const playPromise = actionVideo.play();
   const reveal = () => revealActionClip(token);
@@ -641,12 +642,7 @@ function returnToAmbient() {
 }
 
 function preloadClips() {
-  for (const person of PEOPLE) {
-    const warm = document.createElement("video");
-    warm.preload = "auto";
-    warm.muted = true;
-    warm.src = clipUrl(person.id);
-  }
+  // Disabled: do not preload all 9 character clips on entry.
 }
 
 if (actionVideo) {
