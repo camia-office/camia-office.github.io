@@ -10,6 +10,7 @@ const PEOPLE = [
   { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, hx: 90.4, hy: 38.0, hw: 9.2, hh: 36.0, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
 const CLIP_VERSION = "20261227-v5";
+const CAMIA_CLIP_VERSION = "20261227-v6";
 const BGM_TARGET = 0.55;
 const DOOR_MS = 1100;
 
@@ -81,7 +82,8 @@ function bubbleText(person) {
 }
 
 function clipUrl(id) {
-  return "./assets/clips/clip_" + id + ".mp4?v=" + CLIP_VERSION;
+  const version = id === "camia" ? CAMIA_CLIP_VERSION : CLIP_VERSION;
+  return "./assets/clips/clip_" + id + ".mp4?v=" + version;
 }
 
 function focusClip(id) {
