@@ -6,15 +6,46 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#f6efe4" />
   <title>CAMIA Office</title>
-  <link rel="icon" href="./assets/camia-logo.png" />
-  <link rel="stylesheet" href="./css/office.css?v=20261227-clips" />
+  <link rel="icon" href="./assets/camia-logo.png?v=20261227-v5" />
+  <link rel="stylesheet" href="./css/office.css?v=20261227-v5" />
 </head>
-<body>
+<body class="doors-closed">
+  <div id="door-overlay" class="door-overlay" role="dialog" aria-modal="true" aria-labelledby="door-enter">
+    <div class="door-stage">
+      <div class="door-panel door-left" aria-hidden="true">
+        <span class="door-molding"></span>
+        <span class="door-rail door-rail-top"></span>
+        <span class="door-rail door-rail-mid"></span>
+        <span class="door-rail door-rail-bot"></span>
+        <span class="door-handle"></span>
+      </div>
+      <div class="door-panel door-right" aria-hidden="true">
+        <span class="door-molding"></span>
+        <span class="door-rail door-rail-top"></span>
+        <span class="door-rail door-rail-mid"></span>
+        <span class="door-rail door-rail-bot"></span>
+        <span class="door-handle"></span>
+      </div>
+      <div class="door-seam" aria-hidden="true"></div>
+      <div class="door-center">
+        <div class="door-medallion">
+          <img src="./assets/camia-rose-logo.png?v=20261227-v5" width="480" height="348" alt="CAMIA Office" />
+        </div>
+        <button id="door-enter" type="button" class="door-enter">進入 CAMIA 辦公室</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="office-bgm" loop preload="auto" playsinline>
+    <source src="./assets/bgm-sunny-magic-instrumental.m4a?v=20261227-v5" type="audio/mp4" />
+    <source src="./assets/bgm-sunny-magic-instrumental.mp3?v=20261227-v5" type="audio/mpeg" />
+  </audio>
+
   <div id="stage-scroll">
     <div id="stage">
-      <img id="office-photo" src="./assets/camia-office-main.jpg?v=20261226-2k-v3-ceo-white" width="2560" height="1440" alt="CAMIA Office 晨光辦公室，九位夥伴在窗邊工作" />
-      <video id="officeAmbientVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20261226-2k-v3-ceo-white" src="./assets/camia-office-ambient-loop-async-720p.mp4?v=20261227-v4"></video>
-      <video id="officeActionVideo" muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20261226-2k-v3-ceo-white"></video>
+      <img id="office-photo" src="./assets/camia-office-main.jpg?v=20261227-v5" width="2560" height="1440" alt="CAMIA Office 晨光辦公室，九位夥伴在窗邊工作" />
+      <video id="officeAmbientVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20261227-v5" src="./assets/camia-office-ambient-loop-async-720p.mp4?v=20261227-v5"></video>
+      <video id="officeActionVideo" muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20261227-v5"></video>
       <canvas id="atmosphere" aria-hidden="true"></canvas>
       <div id="hotspots"></div>
     </div>
@@ -22,14 +53,14 @@
 
   <header id="hud" class="hud">
     <div class="brand">
-      <img class="brand-logo" src="./assets/camia-logo.png" alt="" />
+      <img class="brand-logo" src="./assets/camia-logo.png?v=20261227-v5" alt="" />
       <h1>CAMIA Office</h1>
     </div>
     <div class="tools">
+      <button id="bgm-toggle" type="button" class="chip bgm-toggle" hidden aria-pressed="false">靜音</button>
       <button id="badge-toggle" type="button" class="chip" aria-pressed="false">隱藏名牌</button>
     </div>
   </header>
-
   <button id="ambient-play" type="button" class="ambient-play" hidden>輕觸播放辦公室</button>
 
   <div id="live-boards" class="live-boards">
@@ -54,7 +85,7 @@
     <div id="card-list"></div>
   </section>
 
-  <script src="./config.js?v=20261227-clips"></script>
-  <script src="./js/office.js?v=20261227-v4"></script>
+  <script src="./config.js?v=20261227-v5"></script>
+  <script src="./js/office.js?v=20261227-v5"></script>
 </body>
 </html>
