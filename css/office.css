@@ -380,11 +380,7 @@ body.badges-hidden .character-roster { display: none; }
   font-size: 11px;
   font-weight: 800;
 }
-.track { height: 8px; border-radius: 999px; background: #f0e0d2; overflow: hidden; }
-.fill { height: 100%; width: 0; border-radius: inherit; background: #7dce78; }
-.fill[data-status="stuck"] { background: #e6b84e; }
-.fill[data-status="overdue"] { background: #ef6d6d; }
-.pct { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-soft); }
+.task-progress { margin: 2px 0 0; font-size: 12px; color: var(--ink-soft); font-weight: 700; }
 
 body.doors-closed .hud,
 body.doors-closed .live-boards,
@@ -459,12 +455,12 @@ body.viewing-team .scroll-hint {
 }
 .door-left {
   left: 0;
-  background-image: url("../assets/doors/door-left-v8-lossless.webp?v=20270101-v9");
+  background-image: url("../assets/doors/door-left-v8-lossless.webp?v=20270101-v10");
   background-position: calc((100vw - var(--door-w)) / 2) center;
 }
 .door-right {
   right: 0;
-  background-image: url("../assets/doors/door-right-v8-lossless.webp?v=20270101-v9");
+  background-image: url("../assets/doors/door-right-v8-lossless.webp?v=20270101-v10");
   /* 右門板左緣在 50% - 1px，圖的左緣要對齊畫面正中央 */
   background-position: 1px center;
 }
@@ -586,8 +582,8 @@ body.viewing-team .scroll-hint {
     --door-w: max(100vw, calc(100dvh * 9 / 16));
     --door-h: max(100dvh, calc(100vw * 16 / 9));
   }
-  .door-left { background-image: url("../assets/doors/door-left-v8-portrait.webp?v=20270101-v9"); }
-  .door-right { background-image: url("../assets/doors/door-right-v8-portrait.webp?v=20270101-v9"); }
+  .door-left { background-image: url("../assets/doors/door-left-v8-portrait.webp?v=20270101-v10"); }
+  .door-right { background-image: url("../assets/doors/door-right-v8-portrait.webp?v=20270101-v10"); }
 }
 
 .team-board {
