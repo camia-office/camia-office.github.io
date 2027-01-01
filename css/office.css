@@ -69,6 +69,16 @@ img { max-width: 100%; }
   transition: opacity 0.15s ease;
 }
 #officeActionVideo.is-visible { opacity: 1; }
+#officeActionVideo.is-solo-jianjian {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 63.0%, #000 65.6%, #000 79.2%, transparent 81.6%),
+    linear-gradient(to bottom, transparent 22.8%, #000 25.6%, #000 62.4%, transparent 65.6%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 63.0%, #000 65.6%, #000 79.2%, transparent 81.6%),
+    linear-gradient(to bottom, transparent 22.8%, #000 25.6%, #000 62.4%, transparent 65.6%);
+  mask-composite: intersect;
+}
 #atmosphere {
   position: absolute;
   inset: 0;
@@ -455,12 +465,12 @@ body.viewing-team .scroll-hint {
 }
 .door-left {
   left: 0;
-  background-image: url("../assets/doors/door-left-v8-lossless.webp?v=20270101-v10");
+  background-image: url("../assets/doors/door-left-v8-lossless.webp?v=20270101-v11");
   background-position: calc((100vw - var(--door-w)) / 2) center;
 }
 .door-right {
   right: 0;
-  background-image: url("../assets/doors/door-right-v8-lossless.webp?v=20270101-v10");
+  background-image: url("../assets/doors/door-right-v8-lossless.webp?v=20270101-v11");
   /* 右門板左緣在 50% - 1px，圖的左緣要對齊畫面正中央 */
   background-position: 1px center;
 }
@@ -582,8 +592,8 @@ body.viewing-team .scroll-hint {
     --door-w: max(100vw, calc(100dvh * 9 / 16));
     --door-h: max(100dvh, calc(100vw * 16 / 9));
   }
-  .door-left { background-image: url("../assets/doors/door-left-v8-portrait.webp?v=20270101-v10"); }
-  .door-right { background-image: url("../assets/doors/door-right-v8-portrait.webp?v=20270101-v10"); }
+  .door-left { background-image: url("../assets/doors/door-left-v8-portrait.webp?v=20270101-v11"); }
+  .door-right { background-image: url("../assets/doors/door-right-v8-portrait.webp?v=20270101-v11"); }
 }
 
 .team-board {

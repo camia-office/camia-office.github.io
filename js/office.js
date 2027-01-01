@@ -1,16 +1,16 @@
 const PEOPLE = [
   { id: "tiesuan", name: "鐵算盤", role: "金流紀錄", x: 11.0, y: 64.0, bx: 15.6, by: 57.4, gx: 8.4, gy: 57.2, hx: 1.5, hy: 40.0, hw: 13.5, hh: 34.0, fallback: "核對帳目中", pulse: 2.7, delay: 0.15 },
   { id: "fabao", name: "法寶", role: "法律整理", x: 21.5, y: 56.5, bx: 26.4, by: 53.6, gx: 19.8, gy: 51.4, hx: 15.4, hy: 36.0, hw: 8.2, hh: 24.0, fallback: "整理法務重點", pulse: 3.4, delay: 0.85 },
-  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6, bx: 32.2, by: 55.0, gx: 29.2, gy: 45.6, hx: 24.0, hy: 34.0, hw: 8.0, hh: 22.0, fallback: "巡檢晨間雷達", pulse: 2.9, delay: 1.45 },
-  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0, bx: 35.4, by: 52.2, gx: 38.0, gy: 43.6, hx: 33.0, hy: 30.0, hw: 8.0, hh: 22.0, fallback: "回覆甜點客人", pulse: 3.8, delay: 0.35 },
+  { id: "tingyu", name: "聽語秘書", role: "語音協助", x: 30.0, y: 49.6, bx: 32.2, by: 55.0, gx: 29.2, gy: 45.6, hx: 23.8, hy: 26.5, hw: 9.4, hh: 30.0, fallback: "巡檢晨間雷達", pulse: 2.9, delay: 1.45 },
+  { id: "douhua", name: "豆花", role: "甜點支援", x: 38.5, y: 47.0, bx: 35.4, by: 52.2, gx: 38.0, gy: 43.6, hx: 33.2, hy: 25.0, hw: 9.2, hh: 30.5, fallback: "回覆甜點客人", pulse: 3.8, delay: 0.35 },
   { id: "camia", name: "總裁 Camia", role: "總裁", x: 48.0, y: 66.5, bx: 40.6, by: 61.8, gx: 54.6, gy: 56.8, hx: 42.5, hy: 30.0, hw: 12.5, hh: 62.0, fallback: "審閱今日重點", pulse: 4.1, delay: 1.95 },
   { id: "grok", name: "執行長", role: "團隊目標", x: 59.1, y: 42.3, bx: 62.8, by: 54.2, gx: 60.4, gy: 45.8, hx: 55.4, hy: 30.0, hw: 8.2, hh: 24.0, fallback: "統籌團隊進度", pulse: 3.1, delay: 2.25 },
   { id: "jianjian", name: "剪剪", role: "剪片師", x: 70.6, y: 48.4, bx: 75.4, by: 54.0, gx: 73.0, gy: 45.4, hx: 66.0, hy: 30.0, hw: 10.0, hh: 26.0, fallback: "剪輯短片中", pulse: 2.5, delay: 0.65 },
   { id: "wenwen", name: "文文", role: "社群文案與排程", x: 85.0, y: 56.5, bx: 80.4, by: 57.4, gx: 86.4, gy: 51.2, hx: 81.5, hy: 34.0, hw: 8.5, hh: 26.0, fallback: "撰寫雙語貼文", pulse: 3.6, delay: 1.15 },
   { id: "shanshan", name: "閃閃", role: "動態字幕／開頭鉤子", x: 92.0, y: 62.5, bx: 93.0, by: 61.2, gx: 93.4, gy: 55.4, hx: 90.4, hy: 38.0, hw: 9.2, hh: 36.0, fallback: "精修畫面中", pulse: 4.4, delay: 2.75 },
 ];
-const CLIP_VERSION = "20270101-v10";
-const CAMIA_CLIP_VERSION = "20270101-v10";
+const CLIP_VERSION = "20270101-v11";
+const CAMIA_CLIP_VERSION = "20270101-v11";
 const BGM_TARGET = 0.55;
 const DOOR_MS = 1100;
 
@@ -615,6 +615,7 @@ function playCharacterClip(id) {
   actionVideo.muted = true;
   actionVideo.playsInline = true;
   actionVideo.classList.remove("is-visible");
+  actionVideo.classList.toggle("is-solo-jianjian", id === "jianjian");
 
   const onCanPlay = () => {
     if (token !== clipToken) return;
@@ -643,6 +644,7 @@ function returnToAmbient() {
   document.body.classList.remove("clip-playing");
   if (actionVideo) {
     actionVideo.classList.remove("is-visible");
+    actionVideo.classList.remove("is-solo-jianjian");
     actionVideo.pause();
   }
   tryPlayAmbient();
@@ -667,7 +669,10 @@ if (reduceMotion) {
 } else if (ambientVideo) {
   prepareVideo(ambientVideo);
   ambientVideo.addEventListener("loadeddata", tryPlayAmbient);
-  ambientVideo.addEventListener("playing", () => showAmbientPlayFallback(false));
+  ambientVideo.addEventListener("playing", () => {
+    showAmbientPlayFallback(false);
+    if (ambientVideo.getAttribute("poster")) ambientVideo.removeAttribute("poster");
+  });
   tryPlayAmbient();
   const unlockAmbient = () => {
     tryPlayAmbient();
