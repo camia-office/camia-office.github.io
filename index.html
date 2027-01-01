@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#f6efe4" />
-  <title>CAMIA Office</title>
-  <link rel="icon" href="./assets/camia-logo.png?v=20261227-v8" />
-  <link rel="stylesheet" href="./css/office.css?v=20261227-v8door" />
+  <title>CAMIA 辦公室</title>
+  <link rel="icon" href="./assets/camia-logo.png?v=20270101-v10" />
+  <link rel="stylesheet" href="./css/office.css?v=20270101-v10" />
 </head>
 <body class="doors-closed">
   <div id="door-overlay" class="door-overlay" role="dialog" aria-modal="true" aria-labelledby="door-enter">
@@ -16,7 +16,7 @@
       <div class="door-panel door-right" aria-hidden="true"></div>
       <div class="door-center">
         <div class="door-medallion">
-          <img src="./assets/camia-rose-logo-official.png?v=20261227-v8door" width="1072" height="777" alt="CAMIA Office" />
+          <img src="./assets/camia-rose-logo-official.png?v=20270101-v10" width="1072" height="777" alt="CAMIA 辦公室" />
         </div>
         <button id="door-enter" type="button" class="door-enter">進入 CAMIA 辦公室</button>
       </div>
@@ -24,55 +24,340 @@
   </div>
 
   <audio id="office-bgm" loop preload="auto" playsinline>
-    <source src="./assets/bgm-sunny-magic-instrumental.m4a?v=20261227-v8" type="audio/mp4" />
-    <source src="./assets/bgm-sunny-magic-instrumental.mp3?v=20261227-v8" type="audio/mpeg" />
+    <source src="./assets/bgm-sunny-magic-instrumental.m4a?v=20270101-v10" type="audio/mp4" />
+    <source src="./assets/bgm-sunny-magic-instrumental.mp3?v=20270101-v10" type="audio/mpeg" />
   </audio>
 
-  <div id="stage-scroll">
-    <div id="stage">
-      <img id="office-photo" src="./assets/camia-office-main.jpg?v=20261227-v8" width="2560" height="1440" alt="CAMIA Office 晨光辦公室，九位夥伴在窗邊工作" />
-      <video id="officeAmbientVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20261227-v8" src="./assets/camia-office-ambient-loop-v8-1080p.mp4?v=20261228-v8c"></video>
-      <video id="officeActionVideo" muted playsinline webkit-playsinline preload="none" poster="./assets/camia-office-main.jpg?v=20261227-v8"></video>
-      <canvas id="atmosphere" aria-hidden="true"></canvas>
-      <div id="hotspots"></div>
+  <div id="office-shell">
+    <div id="stage-scroll">
+      <div id="stage">
+        <img id="office-photo" src="./assets/camia-office-main.jpg?v=20270101-v10" width="2560" height="1440" alt="CAMIA 辦公室晨光辦公室，九位夥伴在窗邊工作" />
+        <video id="officeAmbientVideo" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="./assets/camia-office-main.jpg?v=20270101-v10" src="./assets/camia-office-ambient-loop-v8-1080p.mp4?v=20270101-v10"></video>
+        <video id="officeActionVideo" muted playsinline webkit-playsinline preload="none" poster="./assets/camia-office-main.jpg?v=20270101-v10"></video>
+        <canvas id="atmosphere" aria-hidden="true"></canvas>
+        <div id="hotspots"></div>
+      </div>
     </div>
+
+    <header id="hud" class="hud">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/camia-logo.png?v=20270101-v10" alt="" />
+        <h1>CAMIA Office</h1>
+      </div>
+      <div class="tools">
+        <button id="bgm-toggle" type="button" class="chip bgm-toggle" hidden aria-pressed="false">靜音</button>
+        <button id="badge-toggle" type="button" class="chip" aria-pressed="false">隱藏名牌</button>
+        <a class="chip jump-chip" href="#team-board">全隊分工</a>
+      </div>
+    </header>
+    <button id="ambient-play" type="button" class="ambient-play" hidden>輕觸播放辦公室</button>
+
+    <div id="live-boards" class="live-boards">
+      <section id="skills-panel" class="live-panel is-collapsed" aria-labelledby="skills-title">
+        <button id="skills-pill" type="button" class="live-pill" aria-expanded="false">每日小技能進度表</button>
+        <h2 id="skills-title">每日小技能進度表</h2>
+        <div id="skills-body"><p class="empty">資料讀取中</p></div>
+      </section>
+      <section id="browser-panel" class="live-panel is-collapsed" aria-labelledby="browser-title">
+        <button id="browser-pill" type="button" class="live-pill" aria-expanded="false">瀏覽器任務即時進度</button>
+        <h2 id="browser-title">瀏覽器任務即時進度</h2>
+        <div id="browser-body"><p class="empty">資料讀取中</p></div>
+      </section>
+    </div>
+
+    <nav id="character-roster" class="character-roster" aria-label="辦公室夥伴名冊"></nav>
+
+    <section id="person-card" class="person-card" hidden>
+      <button id="card-close" type="button" class="text-btn close" aria-label="關閉">關閉</button>
+      <p id="card-role" class="role"></p>
+      <h2 id="card-title"></h2>
+      <div id="card-list"></div>
+    </section>
+
+    <a class="scroll-hint" href="#team-board">往下看全隊分工</a>
   </div>
 
-  <header id="hud" class="hud">
-    <div class="brand">
-      <img class="brand-logo" src="./assets/camia-logo.png?v=20261227-v8" alt="" />
-      <h1>CAMIA Office</h1>
+  <main id="team-board" class="team-board">
+    <nav class="jump-nav" aria-label="頁面捷徑">
+      <a href="#office-shell">辦公室</a>
+      <a href="#members">夥伴分工</a>
+      <a href="#work-table">工作表</a>
+      <a href="#workflow">工作流程</a>
+      <a href="#automation">自動化分級</a>
+    </nav>
+
+    <header class="board-header">
+      <div class="board-brand">
+        <img src="./assets/camia-rose-logo-gold.png?v=20270101-v10" width="1072" height="777" alt="CAMIA 金色玫瑰標誌" />
+        <div class="board-divider" aria-hidden="true"></div>
+        <div>
+          <p class="board-eyebrow">CAMIA 辦公室</p>
+          <h2>CAMIA 辦公室・全隊工作與協作總覽</h2>
+          <p class="board-subtitle">每位夥伴各司其職，從任務分工到交付驗收，一目了然。</p>
+        </div>
+      </div>
+      <p class="board-tag">公開總覽</p>
+    </header>
+
+    <div class="kpi-row">
+      <article class="kpi-card">
+        <div class="kpi-icon gold" aria-hidden="true">伴</div>
+        <div>
+          <p class="kpi-label">全隊成員</p>
+          <p class="kpi-value">8<small>位</small></p>
+          <p class="kpi-note">八位夥伴各司其職</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-icon sage" aria-hidden="true">職</div>
+        <div>
+          <p class="kpi-label">常設職責</p>
+          <p class="kpi-value">8<small>項</small></p>
+          <p class="kpi-note">依公開分工表列出</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-icon rose" aria-hidden="true">即</div>
+        <div>
+          <p class="kpi-label">即時進度</p>
+          <p class="kpi-value kpi-pending">尚未取得</p>
+          <p class="kpi-note">尚未串接即時資料</p>
+        </div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-icon lav" aria-hidden="true">核</div>
+        <div>
+          <p class="kpi-label">交件狀態</p>
+          <p class="kpi-value kpi-pending">尚未取得</p>
+          <p class="kpi-note">等候即時資料</p>
+        </div>
+      </article>
     </div>
-    <div class="tools">
-      <button id="bgm-toggle" type="button" class="chip bgm-toggle" hidden aria-pressed="false">靜音</button>
-      <button id="badge-toggle" type="button" class="chip" aria-pressed="false">隱藏名牌</button>
-    </div>
-  </header>
-  <button id="ambient-play" type="button" class="ambient-play" hidden>輕觸播放辦公室</button>
 
-  <div id="live-boards" class="live-boards">
-    <section id="skills-panel" class="live-panel is-collapsed" aria-labelledby="skills-title">
-      <button id="skills-pill" type="button" class="live-pill" aria-expanded="false">每日小技能進度表</button>
-      <h2 id="skills-title">每日小技能進度表</h2>
-      <div id="skills-body"><p class="empty">資料讀取中</p></div>
+    <section id="members" class="board-section">
+      <div class="section-head">
+        <div class="section-title"><span class="section-no">1</span><h3>8 位夥伴分工與核心技能</h3></div>
+        <p class="section-meta">每位夥伴各有專長，依分工協作</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card" data-person="grok">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/grok.jpg?v=20270101-v10" width="256" height="256" alt="執行長" />
+            <div class="skill-id"><span class="skill-name">執行長</span><span class="skill-role gold">統籌總管</span></div>
+          </div>
+          <p class="skill-desc">統籌全隊分工，把關成果並協調夥伴</p>
+          <div class="skill-tags"><span class="skill-tag gold">任務分工</span><span class="skill-tag gold">成果把關</span><span class="skill-tag gold">檔案歸檔</span></div>
+        </article>
+        <article class="skill-card" data-person="tingyu">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/tingyu.jpg?v=20270101-v10" width="256" height="256" alt="聽語秘書" />
+            <div class="skill-id"><span class="skill-name">聽語秘書</span><span class="skill-role sage">情報與日常</span></div>
+          </div>
+          <p class="skill-desc">蒐集每日資訊，整理商機與生活提醒</p>
+          <div class="skill-tags"><span class="skill-tag sage">晨間資訊</span><span class="skill-tag sage">商機搜尋</span><span class="skill-tag sage">生活提醒</span></div>
+        </article>
+        <article class="skill-card" data-person="douhua">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/douhua.jpg?v=20270101-v10" width="256" height="256" alt="豆花" />
+            <div class="skill-id"><span class="skill-name">豆花</span><span class="skill-role rose">品牌與甜點</span></div>
+          </div>
+          <p class="skill-desc">負責 CAMIA'朵 品牌營運與顧客服務</p>
+          <div class="skill-tags"><span class="skill-tag rose">品牌通路</span><span class="skill-tag rose">甜點發布</span><span class="skill-tag rose">顧客服務</span></div>
+        </article>
+        <article class="skill-card" data-person="wenwen">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/wenwen.jpg?v=20270101-v10" width="256" height="256" alt="文文" />
+            <div class="skill-id"><span class="skill-name">文文</span><span class="skill-role lav">文案策劃</span></div>
+          </div>
+          <p class="skill-desc">撰寫社群文案，準備標籤與排程草稿</p>
+          <div class="skill-tags"><span class="skill-tag lav">貼文撰寫</span><span class="skill-tag lav">節日文案</span><span class="skill-tag lav">排程草稿</span></div>
+        </article>
+        <article class="skill-card" data-person="shanshan">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/shanshan.jpg?v=20270101-v10" width="256" height="256" alt="閃閃" />
+            <div class="skill-id"><span class="skill-name">閃閃</span><span class="skill-role rose">動態與鉤子</span></div>
+          </div>
+          <p class="skill-desc">設計短影音開頭，製作動態文字與轉場</p>
+          <div class="skill-tags"><span class="skill-tag rose">片頭鉤子</span><span class="skill-tag rose">動態字卡</span><span class="skill-tag rose">轉場設計</span></div>
+        </article>
+        <article class="skill-card" data-person="jianjian">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/jianjian.jpg?v=20270101-v10" width="256" height="256" alt="剪剪" />
+            <div class="skill-id"><span class="skill-name">剪剪</span><span class="skill-role gold">剪輯與對嘴</span></div>
+          </div>
+          <p class="skill-desc">負責影片後製，並分析外部教學影片</p>
+          <div class="skill-tags"><span class="skill-tag gold">影片剪輯</span><span class="skill-tag gold">字幕製作</span><span class="skill-tag gold">嘴型同步</span></div>
+        </article>
+        <article class="skill-card" data-person="fabao">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/fabao.jpg?v=20270101-v10" width="256" height="256" alt="法寶" />
+            <div class="skill-id"><span class="skill-name">法寶</span><span class="skill-role lav">法務整理</span></div>
+          </div>
+          <p class="skill-desc">整理法律文件，查詢公開資訊</p>
+          <div class="skill-tags"><span class="skill-tag lav">法律文件</span><span class="skill-tag lav">公開查詢</span><span class="skill-tag lav">書狀初稿</span></div>
+        </article>
+        <article class="skill-card" data-person="tiesuan">
+          <div class="skill-head">
+            <img class="face" src="./assets/avatars/tiesuan.jpg?v=20270101-v10" width="256" height="256" alt="鐵算盤" />
+            <div class="skill-id"><span class="skill-name">鐵算盤</span><span class="skill-role sage">金流與交易夥伴</span></div>
+          </div>
+          <p class="skill-desc">金流與交易夥伴</p>
+          <div class="skill-tags"><span class="skill-tag sage">金流紀錄</span><span class="skill-tag sage">交易紀律</span><span class="skill-tag sage">資料保密</span></div>
+        </article>
+      </div>
     </section>
-    <section id="browser-panel" class="live-panel is-collapsed" aria-labelledby="browser-title">
-      <button id="browser-pill" type="button" class="live-pill" aria-expanded="false">瀏覽器任務即時進度</button>
-      <h2 id="browser-title">瀏覽器任務即時進度</h2>
-      <div id="browser-body"><p class="empty">資料讀取中</p></div>
+
+    <section id="work-table" class="board-section">
+      <div class="section-head">
+        <div class="section-title"><span class="section-no">2</span><h3>全隊工作表</h3></div>
+        <p class="section-meta">只列常設職責；即時進度尚未串接</p>
+      </div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>夥伴</th>
+              <th>常設職責</th>
+              <th>交件標準</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/grok.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">執行長</div><span class="role gold">統籌總管</span></div></div></td>
+              <td data-label="常設職責" class="task">統籌分工、把關成果、檔案歸檔、日曆行程與掛號預約</td>
+              <td data-label="交件標準" class="criteria">分工清楚、成果先核對，不代替總裁做最終決定</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/tingyu.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">聽語秘書</div><span class="role sage">情報與日常</span></div></div></td>
+              <td data-label="常設職責" class="task">每日晨間雷達、生活提醒與公開資訊查核</td>
+              <td data-label="交件標準" class="criteria">分區清楚、資料核實、準時整理</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/douhua.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">豆花</div><span class="role rose">品牌與甜點</span></div></div></td>
+              <td data-label="常設職責" class="task">CAMIA'朵 品牌營運、甜點影片發布與全通路客服</td>
+              <td data-label="交件標準" class="criteria">單一語言回覆、先審後發，不處理司法個資</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/wenwen.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">文文</div><span class="role lav">文案策劃</span></div></div></td>
+              <td data-label="常設職責" class="task">貼文文案、限動短文、節日系列文案與發文排程草稿</td>
+              <td data-label="交件標準" class="criteria">繁中為主、標籤分行，先給總裁看過</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/shanshan.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">閃閃</div><span class="role rose">動態與鉤子</span></div></div></td>
+              <td data-label="常設職責" class="task">影片動態字、片頭鉤子、轉場與片頭模板</td>
+              <td data-label="交件標準" class="criteria">開頭清楚、動態字可讀，不自行發文</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/jianjian.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">剪剪</div><span class="role gold">剪輯與對嘴</span></div></div></td>
+              <td data-label="常設職責" class="task">剪片、字幕、對嘴，並分析外部教學影片</td>
+              <td data-label="交件標準" class="criteria">畫面清楚、字幕正確，不自行發文</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/fabao.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">法寶</div><span class="role lav">法務整理</span></div></div></td>
+              <td data-label="常設職責" class="task">法律文件整理</td>
+              <td data-label="交件標準" class="criteria">重點分條、標示待核實處，個資嚴格保密</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+            <tr>
+              <td data-label="夥伴"><div class="member"><img class="face" src="./assets/avatars/tiesuan.jpg?v=20270101-v10" width="256" height="256" alt="" /><div class="who"><div class="name">鐵算盤</div><span class="role sage">金流與交易夥伴</span></div></div></td>
+              <td data-label="常設職責" class="task">金流與交易夥伴</td>
+              <td data-label="交件標準" class="criteria">只整理可公開展示的重點，不含金額與私人資料</td>
+              <td data-label="狀態" class="status-cell"><span class="status pending"><i></i>尚未取得</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-  </div>
 
-  <nav id="character-roster" class="character-roster" aria-label="辦公室夥伴名冊"></nav>
+    <section id="workflow" class="board-section">
+      <div class="section-head">
+        <div class="section-title"><span class="section-no">3</span><h3>CAMIA 團隊五步工作流程</h3></div>
+        <p class="section-meta">夥伴先自檢，再由總裁審核</p>
+      </div>
+      <div class="flow-steps">
+        <article class="flow-step">
+          <div class="flow-step-top"><span class="flow-step-num">1</span><span class="flow-step-label">步驟一</span></div>
+          <h4>總裁定方向</h4>
+          <p>提出想法、選定風格與最終拍板</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-step-top"><span class="flow-step-num">2</span><span class="flow-step-label">步驟二</span></div>
+          <h4>執行長拆任務</h4>
+          <p>先查可行性，依功能地圖派工</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-step-top"><span class="flow-step-num">3</span><span class="flow-step-label">步驟三</span></div>
+          <h4>夥伴實作自檢</h4>
+          <p>依技能標準執行，完成先自行檢查</p>
+        </article>
+        <article class="flow-step">
+          <div class="flow-step-top"><span class="flow-step-num">4</span><span class="flow-step-label">步驟四</span></div>
+          <h4>執行長三審三檢</h4>
+          <p>核對完整度、現品基準與品牌規範</p>
+        </article>
+        <article class="flow-step final">
+          <div class="flow-step-top"><span class="flow-step-num">5</span><span class="flow-step-label">步驟五</span></div>
+          <h4>總裁核定上線</h4>
+          <p>對外發文、上架、回覆客人都先經總裁核定</p>
+        </article>
+      </div>
+    </section>
 
-  <section id="person-card" class="person-card" hidden>
-    <button id="card-close" type="button" class="text-btn close" aria-label="關閉">關閉</button>
-    <p id="card-role" class="role"></p>
-    <h2 id="card-title"></h2>
-    <div id="card-list"></div>
-  </section>
+    <section id="automation" class="board-section">
+      <div class="section-head">
+        <div class="section-title"><span class="section-no">4</span><h3>自動化分級</h3></div>
+        <p class="section-meta">依目前能力誠實列出，不含未完成的承諾</p>
+      </div>
+      <div class="auto-grid">
+        <article class="auto-card now">
+          <h4>現在就能做</h4>
+          <ul>
+            <li>排行程與提醒</li>
+            <li>信箱安全檢查</li>
+            <li>賺場巡店</li>
+            <li>話題研究</li>
+            <li>文案與影片草稿</li>
+          </ul>
+        </article>
+        <article class="auto-card integrate">
+          <h4>需要串接工具</h4>
+          <ul>
+            <li>各平台數據自動匯整</li>
+            <li>訂單與庫存同步</li>
+          </ul>
+        </article>
+        <article class="auto-card approve">
+          <h4>需要總裁核准</h4>
+          <ul>
+            <li>對外發文</li>
+            <li>回覆客人</li>
+            <li>花錢與付款</li>
+            <li>網站重大修改</li>
+          </ul>
+        </article>
+        <article class="auto-card later">
+          <h4>還不能做</h4>
+          <ul>
+            <li>無人全自動成交與售後</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-  <script src="./config.js?v=20261227-v8"></script>
-  <script src="./js/office.js?v=20261228-v8c"></script>
+    <footer class="board-footer">
+      <span>公開展示版面・僅顯示公開安全資訊，不含任何私人與機密資訊</span>
+    </footer>
+  </main>
+
+  <script src="./config.js?v=20270101-v10"></script>
+  <script src="./js/office.js?v=20270101-v10"></script>
+  <script src="./js/team.js?v=20270101-v10"></script>
 </body>
 </html>
